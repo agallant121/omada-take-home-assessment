@@ -1,0 +1,78 @@
+<div class="container mx-auto py-8">
+  <h1 class="text-3xl font-bold mb-6"><%= @account.business_name %></h1>
+  
+  <% if notice.present? %>
+    <div class="bg-green-100 border-l-4 border-green-500 text-green-700 p-4 mb-6" role="alert">
+      <p><%= notice %></p>
+    </div>
+  <% end %>
+  
+  <div class="bg-white rounded-lg shadow-lg overflow-hidden mb-8">
+    <div class="p-6">
+      <h2 class="text-xl font-semibold mb-4">Account Details</h2>
+      
+      <div class="mb-4">
+        <h3 class="text-gray-600 font-medium">Business Name</h3>
+        <p><%= @account.business_name %></p>
+      </div>
+      
+      <% if @account.business_address.present? %>
+        <div class="mb-4">
+          <h3 class="text-gray-600 font-medium">Business Address</h3>
+          <p class="whitespace-pre-line"><%= @account.business_address %></p>
+        </div>
+      <% end %>
+    </div>
+  </div>
+  
+  <h2 class="text-2xl font-bold mb-4">Subscriptions</h2>
+  
+  <% if @subscriptions.any? %>
+    <div class="bg-white rounded-lg shadow-lg overflow-hidden">
+      <div class="overflow-x-auto">
+        <table class="min-w-full divide-y divide-gray-200">
+          <thead class="bg-gray-50">
+            <tr>
+              <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Plan</th>
+              <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Billing</th>
+              <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Status</th>
+              <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Start Date</th>
+              <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">End Date</th>
+            </tr>
+          </thead>
+          <tbody class="bg-white divide-y divide-gray-200">
+            <% @subscriptions.each do |subscription| %>
+              <tr>
+                <td class="px-6 py-4 whitespace-nowrap">
+                  <div class="text-sm font-medium text-gray-900"><%= subscription.plan.name %> Plan</div>
+                </td>
+                <td class="px-6 py-4 whitespace-nowrap">
+                  <div class="text-sm text-gray-900"><%= subscription.billing_frequency.name %></div>
+                </td>
+                <td class="px-6 py-4 whitespace-nowrap">
+                  <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full 
+                    <%= subscription.status == 'active' ? 'bg-green-100 text-green-800' : 
+                       subscription.status == 'pending' ? 'bg-yellow-100 text-yellow-800' : 
+                       'bg-red-100 text-red-800' %>">
+                    <%= subscription.status.capitalize %>
+                  </span>
+                </td>
+                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                  <%= subscription.start_date.strftime("%b %d, %Y") %>
+                </td>
+                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                  <%= subscription.end_date.present? ? subscription.end_date.strftime("%b %d, %Y") : "N/A" %>
+                </td>
+              </tr>
+            <% end %>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  <% else %>
+    <div class="bg-white rounded-lg shadow-lg overflow-hidden p-6">
+      <p class="text-gray-500">No subscriptions found.</p>
+      <%= link_to "Browse Plans", plans_path, class: "mt-4 inline-block px-6 py-2 bg-blue-600 text-white font-medium text-sm rounded shadow-md hover:bg-blue-700 hover:shadow-lg focus:bg-blue-700 focus:shadow-lg focus:outline-none focus:ring-0 active:bg-blue-800 active:shadow-lg transition duration-150 ease-in-out" %>
+    </div>
+  <% end %>
+</div> 

@@ -1,0 +1,63 @@
+<div class="container mx-auto py-8">
+  <div class="mb-6">
+    <%= link_to "&larr; Back to plan".html_safe, plan_path(@plan), class: "text-blue-600 hover:underline" %>
+  </div>
+  
+  <div class="bg-white rounded-lg shadow-lg overflow-hidden">
+    <div class="p-8">
+      <h1 class="text-3xl font-bold mb-6">Subscribe to <%= @plan.name %> Plan</h1>
+      
+      <div class="mb-8">
+        <div class="bg-gray-50 p-4 rounded-lg mb-4">
+          <div class="flex items-center justify-between">
+            <div>
+              <h3 class="text-lg font-semibold"><%= @plan.name %> Plan</h3>
+              <p class="text-gray-600"><%= @billing_frequency.name %> billing</p>
+              
+              <% if @billing_frequency.name == "Annual" %>
+                <p class="text-sm text-green-600 mt-1 font-medium">Save 20% with annual billing</p>
+              <% end %>
+            </div>
+            <div class="text-xl font-bold text-blue-600">
+              <%= formatted_price(calculate_price(@plan, @billing_frequency)) %>
+              <span class="text-sm text-gray-500 font-normal"><%= display_frequency(@billing_frequency) %></span>
+              
+              <% if @billing_frequency.name == "Annual" %>
+                <div class="text-sm text-gray-600 text-right">
+                  <span class="line-through text-gray-400"><%= formatted_price(@plan.base_price * 12) %></span>
+                </div>
+              <% end %>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <%= form_with(url: subscriptions_path, method: :post, local: true, class: "space-y-6") do |f| %>
+        <%= f.hidden_field :plan_id, value: @plan.id, name: "subscription[plan_id]" %>
+        <%= f.hidden_field :billing_frequency_id, value: @billing_frequency.id, name: "subscription[billing_frequency_id]" %>
+        
+        <% if params[:account_id].present? %>
+          <%= hidden_field_tag :account_id, params[:account_id] %>
+        <% else %>
+          <div class="bg-gray-50 p-6 rounded-lg">
+            <h2 class="text-xl font-semibold mb-4">Account Information</h2>
+            
+            <div class="mb-4">
+              <%= f.label :business_name, "Business Name", class: "block text-gray-700 text-sm font-bold mb-2" %>
+              <%= f.text_field :business_name, name: "account[business_name]", class: "shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline" %>
+            </div>
+            
+            <div class="mb-4">
+              <%= f.label :business_address, "Business Address", class: "block text-gray-700 text-sm font-bold mb-2" %>
+              <%= f.text_area :business_address, name: "account[business_address]", rows: 3, class: "shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline" %>
+            </div>
+          </div>
+        <% end %>
+        
+        <div class="flex items-center justify-end">
+          <%= f.submit "Continue to Payment", class: "px-6 py-3 bg-blue-600 text-white font-medium text-base rounded shadow-md hover:bg-blue-700 hover:shadow-lg focus:bg-blue-700 focus:shadow-lg focus:outline-none focus:ring-0 active:bg-blue-800 active:shadow-lg transition duration-150 ease-in-out" %>
+        </div>
+      <% end %>
+    </div>
+  </div>
+</div> 

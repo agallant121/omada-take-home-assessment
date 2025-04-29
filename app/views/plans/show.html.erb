@@ -1,0 +1,58 @@
+<div class="container mx-auto py-8">
+  <div class="mb-6">
+    <%= link_to "&larr; Back to all plans".html_safe, plans_path, class: "text-blue-600 hover:underline" %>
+  </div>
+  
+  <div class="bg-white rounded-lg shadow-lg overflow-hidden">
+    <div class="p-8">
+      <h1 class="text-3xl font-bold mb-2"><%= @plan.name %> Plan</h1>
+      <p class="text-gray-600 mb-6"><%= @plan.description %></p>
+      
+      <div class="mb-6">
+        <p class="text-gray-600 mb-3">Select your billing frequency:</p>
+        <div class="inline-flex rounded-md shadow-sm" role="group">
+          <% @billing_frequencies.each do |frequency| %>
+            <%= link_to frequency.name, plan_path(@plan, billing_frequency_id: frequency.id), 
+                        class: "px-6 py-3 text-sm font-medium #{@selected_frequency.id == frequency.id ? 'bg-blue-600 text-white' : 'bg-white text-gray-700 hover:bg-gray-50'} 
+                        #{frequency == @billing_frequencies.first ? 'rounded-l-lg border' : 'border-t border-b border-r'} 
+                        #{frequency == @billing_frequencies.last ? 'rounded-r-lg' : ''}" %>
+          <% end %>
+        </div>
+      </div>
+      
+      <div class="mb-8">
+        <div class="text-4xl font-bold text-blue-600">
+          <%= formatted_price(calculate_price(@plan, @selected_frequency)) %>
+          <span class="text-xl text-gray-500 font-normal"><%= display_frequency(@selected_frequency) %></span>
+        </div>
+        
+        <% if @selected_frequency.name == "Annual" %>
+          <div class="mt-2">
+            <p class="text-sm text-green-600 font-medium">Save 20% with annual billing</p>
+            <p class="text-sm text-gray-600">
+              <span class="line-through text-gray-400"><%= formatted_price(@plan.base_price * 12) %></span>
+              <%= formatted_price(calculate_price(@plan, @selected_frequency)) %> billed annually
+            </p>
+          </div>
+        <% end %>
+      </div>
+      
+      <div class="mb-8">
+        <h2 class="text-xl font-bold mb-4">Plan Features</h2>
+        <ul class="space-y-3">
+          <% parse_features(@plan.features).each do |feature| %>
+            <li class="flex items-start">
+              <svg class="h-5 w-5 text-green-500 mr-2 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+              </svg>
+              <%= feature %>
+            </li>
+          <% end %>
+        </ul>
+      </div>
+      
+      <%= link_to "Subscribe Now", new_subscription_path(plan_id: @plan.id, billing_frequency_id: @selected_frequency.id), 
+                 class: "inline-block w-full md:w-auto px-8 py-4 bg-blue-600 text-white font-medium text-base rounded text-center shadow-md hover:bg-blue-700 hover:shadow-lg focus:bg-blue-700 focus:shadow-lg focus:outline-none focus:ring-0 active:bg-blue-800 active:shadow-lg transition duration-150 ease-in-out" %>
+    </div>
+  </div>
+</div>

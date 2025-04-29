@@ -1,0 +1,17 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  account_id: 1
+  plan: one
+  billing_frequency: one
+  status: MyString
+  start_date: 2025-04-02
+  end_date: 2025-04-02
+
+two:
+  account_id: 1
+  plan: two
+  billing_frequency: two
+  status: MyString
+  start_date: 2025-04-02
+  end_date: 2025-04-02

@@ -1,0 +1,43 @@
+{
+  "name": "Rails Development Environment",
+  "dockerComposeFile": "docker-compose.yml",
+  "service": "app",
+  "workspaceFolder": "/workspace",
+  
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "rebornix.ruby",
+        "kaiwood.endwise",
+        "shopify.ruby-lsp",
+        "aliariff.vscode-erb-beautify",
+        "aki77.rails-db-schema",
+        "hridoy.rails-snippets"
+      ],
+      "settings": {
+        "editor.formatOnSave": true,
+        "ruby.intellisense": "rubyLocate",
+        "ruby.useLanguageServer": true,
+        "ruby.linter.run": "onSave"
+      }
+    }
+  },
+
+  "features": {
+    "ghcr.io/devcontainers/features/git:1": {}
+  },
+
+  // Use 'forwardPorts' to make a list of ports inside the container available locally.
+  "forwardPorts": [3000],
+
+  // Use 'postCreateCommand' to run commands after the container is created.
+  "postCreateCommand": "chmod +x /workspace/bin/dev && cd /workspace && bundle install && rake db:prepare",
+
+  // Set environment variables
+  "remoteEnv": {
+    "RAILS_ENV": "development"
+  },
+
+  // Set the user to avoid permission issues
+  "remoteUser": "vscode"
+} 

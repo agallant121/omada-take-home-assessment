@@ -59,6 +59,9 @@
         <h2 class="text-2xl font-bold mb-4">Payment Information</h2>
         
         <%= form_with(url: checkouts_path(subscription_id: @subscription.id), method: :post, class: "space-y-6") do |f| %>
+          <!-- Include amount for processing consistency -->
+          <%= hidden_field_tag :amount, @amount %>
+          
           <!-- Payment form fields would go here in a real implementation -->
           <div class="space-y-4">
             <div>

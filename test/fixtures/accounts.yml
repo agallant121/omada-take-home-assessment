@@ -1,9 +1,31 @@
 # Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
 
-one:
-  business_name: MyString
-  business_address: MyText
+# Small startup - light usage
+acme_corp:
+  business_name: ACME Corporation
+  business_address: 123 Main St, Austin, TX 78701
 
-two:
-  business_name: MyString
-  business_address: MyText
+# Growing SaaS company - moderate usage
+tech_solutions:
+  business_name: Tech Solutions Inc
+  business_address: 456 Oak Ave, San Francisco, CA 94102
+
+# Established enterprise - high usage
+global_dynamics:
+  business_name: Global Dynamics LLC
+  business_address: 789 Corporate Blvd, New York, NY 10001
+
+# E-commerce company - seasonal usage patterns
+digital_commerce:
+  business_name: Digital Commerce Co
+  business_address: 321 Commerce Way, Seattle, WA 98101
+
+# Marketing agency - variable usage
+creative_agency:
+  business_name: Creative Marketing Agency
+  business_address: 654 Design St, Los Angeles, CA 90210
+
+# Non-profit - budget-conscious usage
+nonprofit_org:
+  business_name: Community Impact Foundation
+  business_address: 987 Nonprofit Way, Denver, CO 80202

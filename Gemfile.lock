@@ -153,6 +153,15 @@ GEM
     matrix (0.4.2)
     mini_mime (1.1.5)
     minitest (5.25.5)
+    monetize (1.13.0)
+      money (~> 6.12)
+    money (6.19.0)
+      i18n (>= 0.6.4, <= 2)
+    money-rails (1.15.0)
+      activesupport (>= 3.0)
+      monetize (~> 1.9)
+      money (~> 6.13)
+      railties (>= 3.0)
     msgpack (1.8.0)
     net-imap (0.5.6)
       date
@@ -186,7 +195,6 @@ GEM
     parser (3.3.7.4)
       ast (~> 2.4.1)
       racc
-    pg (1.5.9)
     pp (0.6.2)
       prettyprint
     prettyprint (0.2.0)
@@ -226,6 +234,10 @@ GEM
       activesupport (= 8.0.2)
       bundler (>= 1.15.0)
       railties (= 8.0.2)
+    rails-controller-testing (1.0.5)
+      actionpack (>= 5.0.1.rc1)
+      actionview (>= 5.0.1.rc1)
+      activesupport (>= 5.0.1.rc1)
     rails-dom-testing (2.2.0)
       activesupport (>= 5.0.0)
       minitest
@@ -372,10 +384,11 @@ DEPENDENCIES
   importmap-rails
   jbuilder
   kamal
-  pg (>= 1.5)
+  money-rails (~> 1.12)
   propshaft
   puma (>= 5.0)
   rails (~> 8.0.2)
+  rails-controller-testing
   rubocop-rails-omakase
   selenium-webdriver
   solid_cable

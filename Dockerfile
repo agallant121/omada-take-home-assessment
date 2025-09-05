@@ -2,8 +2,8 @@
 # check=error=true
 
 # This Dockerfile is designed for production, not development. Use with Kamal or build'n'run by hand:
-# docker build -t senior_eng .
-# docker run -d -p 80:80 -e RAILS_MASTER_KEY=<value from config/master.key> --name senior_eng senior_eng
+# docker build -t omada_take_home_test .
+# docker run -d -p 80:80 -e RAILS_MASTER_KEY=<value from config/master.key> --name omada_take_home_test omada_take_home_test
 
 # For a containerized dev environment, see Dev Containers: https://guides.rubyonrails.org/getting_started_with_devcontainer.html
 

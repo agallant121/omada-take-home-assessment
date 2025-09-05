@@ -1,17 +1,64 @@
 # Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
 
-one:
-  account_id: 1
-  plan: one
-  billing_frequency: one
-  status: MyString
-  start_date: 2025-04-02
-  end_date: 2025-04-02
+# ACME Corp - Starter plan, monthly billing
+acme_subscription:
+  account: acme_corp
+  plan: starter
+  billing_frequency: monthly
+  status: active
+  start_date: 2024-01-15
+  end_date: 2025-01-15
 
-two:
-  account_id: 1
-  plan: two
-  billing_frequency: two
-  status: MyString
-  start_date: 2025-04-02
-  end_date: 2025-04-02
+# Tech Solutions - Professional plan, annual billing (discount)
+tech_solutions_subscription:
+  account: tech_solutions
+  plan: professional
+  billing_frequency: annual
+  status: active
+  start_date: 2024-03-01
+  end_date: 2025-03-01
+
+# Global Dynamics - Enterprise plan, monthly billing
+global_dynamics_subscription:
+  account: global_dynamics
+  plan: enterprise
+  billing_frequency: monthly
+  status: active
+  start_date: 2023-12-01
+  end_date: 2024-12-01
+
+# Digital Commerce - Professional plan, monthly (seasonal business)
+digital_commerce_subscription:
+  account: digital_commerce
+  plan: professional
+  billing_frequency: monthly
+  status: active
+  start_date: 2024-02-01
+  end_date: 2025-02-01
+
+# Creative Agency - Professional plan, monthly (variable usage)
+creative_agency_subscription:
+  account: creative_agency
+  plan: professional
+  billing_frequency: monthly
+  status: active
+  start_date: 2024-04-01
+  end_date: 2025-04-01
+
+# Non-profit - Starter plan, annual billing (budget conscious)
+nonprofit_subscription:
+  account: nonprofit_org
+  plan: starter
+  billing_frequency: annual
+  status: active
+  start_date: 2024-01-01
+  end_date: 2025-01-01
+
+# Canceled subscription example
+former_customer:
+  account: tech_solutions
+  plan: starter
+  billing_frequency: monthly
+  status: canceled
+  start_date: 2023-06-01
+  end_date: 2023-12-31

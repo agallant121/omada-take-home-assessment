@@ -1,0 +1,243 @@
+# Sample Usage Data - What the external usage service provides
+# Covers various realistic scenarios candidates will encounter
+
+# ACME Corp (Starter Plan - 1,000 widgets/month)
+# Light usage startup - typically stays within limits
+acme_january_2024:
+  subscription_id: 1
+  account_name: "ACME Corporation"
+  billing_period_start: "2024-01-15"
+  billing_period_end: "2024-02-15"
+  widgets_consumed: 650
+  plan_allocation: 1000
+  overage: 0
+
+acme_february_2024:
+  subscription_id: 1
+  account_name: "ACME Corporation"
+  billing_period_start: "2024-02-15"
+  billing_period_end: "2024-03-15"
+  widgets_consumed: 875
+  plan_allocation: 1000
+  overage: 0
+
+# First overage month - growth spike
+acme_march_2024:
+  subscription_id: 1
+  account_name: "ACME Corporation"
+  billing_period_start: "2024-03-15"
+  billing_period_end: "2024-04-15"
+  widgets_consumed: 1250
+  plan_allocation: 1000
+  overage: 250
+
+# Back to normal after growth spike
+acme_april_2024:
+  subscription_id: 1
+  account_name: "ACME Corporation"
+  billing_period_start: "2024-04-15"
+  billing_period_end: "2024-05-15"
+  widgets_consumed: 920
+  plan_allocation: 1000
+  overage: 0
+
+# Tech Solutions Inc (Professional Plan - 5,000 widgets/month)
+# Growing SaaS company with steady usage growth
+tech_solutions_march_2024:
+  subscription_id: 2
+  account_name: "Tech Solutions Inc"
+  billing_period_start: "2024-03-01"
+  billing_period_end: "2024-04-01"
+  widgets_consumed: 3200
+  plan_allocation: 5000
+  overage: 0
+
+tech_solutions_april_2024:
+  subscription_id: 2
+  account_name: "Tech Solutions Inc"
+  billing_period_start: "2024-04-01"
+  billing_period_end: "2024-05-01"
+  widgets_consumed: 4100
+  plan_allocation: 5000
+  overage: 0
+
+tech_solutions_may_2024:
+  subscription_id: 2
+  account_name: "Tech Solutions Inc"
+  billing_period_start: "2024-05-01"
+  billing_period_end: "2024-06-01"
+  widgets_consumed: 5800
+  plan_allocation: 5000
+  overage: 800
+
+# Global Dynamics (Enterprise Plan - 25,000 widgets/month)
+# Large enterprise with high but predictable usage
+global_dynamics_march_2024:
+  subscription_id: 3
+  account_name: "Global Dynamics LLC"
+  billing_period_start: "2024-03-01"
+  billing_period_end: "2024-04-01"
+  widgets_consumed: 18500
+  plan_allocation: 25000
+  overage: 0
+
+global_dynamics_april_2024:
+  subscription_id: 3
+  account_name: "Global Dynamics LLC"
+  billing_period_start: "2024-04-01"
+  billing_period_end: "2024-05-01"
+  widgets_consumed: 22300
+  plan_allocation: 25000
+  overage: 0
+
+# Occasional overage due to special project
+global_dynamics_may_2024:
+  subscription_id: 3
+  account_name: "Global Dynamics LLC"
+  billing_period_start: "2024-05-01"
+  billing_period_end: "2024-06-01"
+  widgets_consumed: 28750
+  plan_allocation: 25000
+  overage: 3750
+
+# Digital Commerce Co (Professional Plan - 5,000 widgets/month)
+# E-commerce with seasonal patterns - low in Feb, high in Nov/Dec
+digital_commerce_february_2024:
+  subscription_id: 4
+  account_name: "Digital Commerce Co"
+  billing_period_start: "2024-02-01"
+  billing_period_end: "2024-03-01"
+  widgets_consumed: 1800
+  plan_allocation: 5000
+  overage: 0
+
+digital_commerce_march_2024:
+  subscription_id: 4
+  account_name: "Digital Commerce Co"
+  billing_period_start: "2024-03-01"
+  billing_period_end: "2024-04-01"
+  widgets_consumed: 3200
+  plan_allocation: 5000
+  overage: 0
+
+# Black Friday preparation - major overage
+digital_commerce_november_2024:
+  subscription_id: 4
+  account_name: "Digital Commerce Co"
+  billing_period_start: "2024-11-01"
+  billing_period_end: "2024-12-01"
+  widgets_consumed: 12500
+  plan_allocation: 5000
+  overage: 7500
+
+# Holiday shopping season - even higher
+digital_commerce_december_2024:
+  subscription_id: 4
+  account_name: "Digital Commerce Co"
+  billing_period_start: "2024-12-01"
+  billing_period_end: "2025-01-01"
+  widgets_consumed: 15200
+  plan_allocation: 5000
+  overage: 10200
+
+# Creative Agency (Professional Plan - 5,000 widgets/month)
+# Variable usage based on client campaigns
+creative_agency_april_2024:
+  subscription_id: 5
+  account_name: "Creative Marketing Agency"
+  billing_period_start: "2024-04-01"
+  billing_period_end: "2024-05-01"
+  widgets_consumed: 2100
+  plan_allocation: 5000
+  overage: 0
+
+# Big campaign launch month
+creative_agency_may_2024:
+  subscription_id: 5
+  account_name: "Creative Marketing Agency"
+  billing_period_start: "2024-05-01"
+  billing_period_end: "2024-06-01"
+  widgets_consumed: 7300
+  plan_allocation: 5000
+  overage: 2300
+
+# Quiet summer month
+creative_agency_july_2024:
+  subscription_id: 5
+  account_name: "Creative Marketing Agency"
+  billing_period_start: "2024-07-01"
+  billing_period_end: "2024-08-01"
+  widgets_consumed: 1250
+  plan_allocation: 5000
+  overage: 0
+
+# Non-profit (Starter Plan - 1,000 widgets/month)
+# Consistent light usage - budget conscious
+nonprofit_january_2024:
+  subscription_id: 6
+  account_name: "Community Impact Foundation"
+  billing_period_start: "2024-01-01"
+  billing_period_end: "2024-02-01"
+  widgets_consumed: 450
+  plan_allocation: 1000
+  overage: 0
+
+nonprofit_february_2024:
+  subscription_id: 6
+  account_name: "Community Impact Foundation"
+  billing_period_start: "2024-02-01"
+  billing_period_end: "2024-03-01"
+  widgets_consumed: 380
+  plan_allocation: 1000
+  overage: 0
+
+# Annual fundraising campaign - rare overage
+nonprofit_november_2024:
+  subscription_id: 6
+  account_name: "Community Impact Foundation"
+  billing_period_start: "2024-11-01"
+  billing_period_end: "2024-12-01"
+  widgets_consumed: 1150
+  plan_allocation: 1000
+  overage: 150
+
+# Edge Cases for Testing
+# Zero usage month (service outage, vacation, etc.)
+zero_usage_example:
+  subscription_id: 1
+  account_name: "ACME Corporation"
+  billing_period_start: "2024-08-15"
+  billing_period_end: "2024-09-15"
+  widgets_consumed: 0
+  plan_allocation: 1000
+  overage: 0
+
+# Exactly at limit
+exact_limit_example:
+  subscription_id: 2
+  account_name: "Tech Solutions Inc"
+  billing_period_start: "2024-09-01"
+  billing_period_end: "2024-10-01"
+  widgets_consumed: 5000
+  plan_allocation: 5000
+  overage: 0
+
+# Minimal overage (1 widget over)
+minimal_overage_example:
+  subscription_id: 1
+  account_name: "ACME Corporation"
+  billing_period_start: "2024-10-15"
+  billing_period_end: "2024-11-15"
+  widgets_consumed: 1001
+  plan_allocation: 1000
+  overage: 1
+
+# Extreme overage scenario
+extreme_overage_example:
+  subscription_id: 2
+  account_name: "Tech Solutions Inc"
+  billing_period_start: "2024-12-01"
+  billing_period_end: "2025-01-01"
+  widgets_consumed: 15000
+  plan_allocation: 5000
+  overage: 10000 

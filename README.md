@@ -44,29 +44,7 @@ Happy coding! 🚀
 You'll be working with a Rails 8 application that includes basic Account and Plan management with a signup flow. Your task is to build out the billing and subscription functionality to handle recurring revenue with usage-based overages.
 
 ## Requirements
-
-### Subscription Creation and Management
-When an account signs up for a plan, the system must create a subscription that tracks the relationship between the account and their chosen plan. Each subscription operates on a 30-day billing cycle regardless of whether the account has chosen monthly or yearly billing. The subscription must track the start date, current status (active, canceled, or paused), and billing frequency.
-
-Every plan includes a base allocation of "widgets" that customers can consume during their billing period. The system must track widget usage against each subscription to determine when overages occur. Widget consumption should be trackable on a daily basis to support both monthly and yearly billing scenarios.
-
-### Billing and Invoice Generation
-The billing system operates differently based on the contract type. For monthly subscriptions, the system generates an invoice for the full plan price at the beginning of each 30-day term. At the end of the term, if the customer has consumed widgets beyond their plan allocation, a separate overage invoice is generated based on the excess usage and the plan's overage rate.
-
-For yearly contracts, the system generates an invoice for the full annual amount (typically 12 months of the monthly rate with any applicable discount) at the beginning of the contract period. However, overage billing occurs monthly rather than annually. At the end of each 30-day period within the yearly contract, the system evaluates widget usage and generates overage invoices as needed.
-
-All invoices must include essential details such as the billing period, line items with descriptions and amounts, issue date, due date, and current payment status. The system should support invoice statuses of unpaid, paid, and overdue.
-
-### Payment Processing and Reconciliation
-While the system does not need to integrate with actual payment gateways, it must provide mechanisms to record when invoices are paid. This includes updating invoice status, recording payment date and amount, and handling partial payments if applicable. The system should maintain a clear audit trail of all payment activities.
-
-### Usage Tracking and Overage Calculation
-For this exercise, assume widget usage tracking is handled by a separate service. Your billing system should consume usage totals and calculate overages by comparing actual usage against plan allocations.
-
-For yearly contracts, overage calculations occur monthly while the base subscription remains active for the full year. You may simulate usage data through seed data, fixtures, or simple methods that return mock usage totals rather than building a complete tracking system.
-
-### [BONUS] Revenue Reporting Dashboard
-As a bonus feature, implement an internal dashboard that displays a monthly revenue waterfall. This dashboard should break down revenue by source (subscription fees vs. overage charges) and show month-over-month trends. The dashboard should aggregate data across all accounts and provide insights into recurring revenue patterns.
+You should have received a document detailing the specific requirements of your take-home test.  If you are unclear on any part of these requirements, please reach out to your Omada recruiter, and we'll get your questions answered as quickly as possible!
 
 ## What We Are Looking For
 Here’s what we value in this assignment:

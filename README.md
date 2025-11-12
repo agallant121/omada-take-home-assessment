@@ -1,20 +1,71 @@
-# Omada Take Home Test
+# Billing System
 
-A modern Rails 8.0.2 application with Tailwind CSS, featuring Turbo, Stimulus, and the new Solid Cache/Queue/Cable stack for efficient background processing and caching.
+Thank you for participating in our take-home interview exercise. This project is designed to let you show off your skills in developing a real world application. We understand that your time is valuable, so we recommend that you spend no more than two hours on this assignment. Focus on demonstrating your thought process and approach, even if you do not completely finish the task. It's perfectly acceptable to leave parts of the assignment unfinished. Prioritize quality over quantity in your submission.
 
 ## Table of Contents
 
-- [Requirements](#requirements)
-- [Quick Start](#quick-start)
-- [Development Setup](#development-setup)
-  - [Option 1: Dev Containers (Recommended)](#option-1-dev-containers-recommended)
-  - [Option 2: Local Setup](#option-2-local-setup)
-- [Database Configuration](#database-configuration)
+- [Guidelines](#guidelines)
+- [Project Overview / Requirements](#project-overview)
+- [Setup](#setup)
 - [Running the Application](#running-the-application)
 - [Testing](#testing)
 - [Development Tools](#development-tools)
 
+## Guidelines
+1. Complete this exercise independently.
+2. Use any tools and resources you typically use in your daily work. This includes AI coding assistants like GitHub Copilot or ChatGPT. Please include a summary of your prompts your submission.
+3. Please don’t spend more than 2-4 hours working on this exercise.
+4. Completion of this assignment is not required. Please focus on quality rather than finishing every task.
+5. Utilize this repository for building the required components.
+
+**Want to stand out?** These are our company values. If you can weave them into your implementation, you'll make a great impression:
+
+**🔍 Seek Context**  
+To understand before acting, building strong connections and doing thorough upfront research to speed up progress.
+
+**🚀 Act Boldly**  
+To drive innovation, solve problems, and create new opportunities for its members and customers.
+
+**🎯 Deliver Results**  
+To focus on impact and outcomes, setting a high standard and taking pride in work without fear of failure.
+
+**🤝 Succeed Together**  
+To prioritize the company's progress, fostering collaboration and celebrating shared achievements.
+
+**❤️ Remember Why We're Here**  
+To remain focused on the mission of inspiring lifelong health, pushing through challenges to achieve a worthwhile outcome.
+
+**🤲 Cultivate Trust**  
+To build relationships through attentive listening, mutual support, and open, honest communication.
+
+Happy coding! 🚀
+
+## Project Overview
+You'll be working with a Rails 8 application that includes basic Account and Plan management with a signup flow. Your task is to build out the billing and subscription functionality to handle recurring revenue with usage-based overages.
+
 ## Requirements
+You should have received a document detailing the specific requirements of your take-home test.  If you are unclear on any part of these requirements, please reach out to your Omada recruiter, and we'll get your questions answered as quickly as possible!
+
+## What We Are Looking For
+Here’s what we value in this assignment:
+- Functionality as outlined above.
+- Best practices and clean, maintainable code.
+- If you make any assumptions, please document them in your README.
+- Highlight any improvements you’d make with more time in your README. You’ll have the chance to discuss these during the live interview.
+
+## Submission Guidelines
+- Project Setup:
+  - Set up your local development environment as needed.
+  - Commit all changes to this repository.
+- Submit Your Work:
+  - Once your solution is complete and you’re ready to submit it, please create a Merge Request (Pull Request) against this repository.
+  - Export AI prompt summaries and include them in the README file.
+    - ChatGPT prompts can be exported to markdown (.md) format by clicking export in the top right corner of the chat window
+    - Cursor prompts can be exported using https://github.com/thomas-pedersen/cursor-chat-browser
+  - Email your submission to interview-submissions@omadahealth.com, cc'ing the recruiting team.
+  - **Timeline: You have 3 days to complete and submit the assignment.** If you have questions or need assistance, contact interview-submissions@omadahealth.com.
+
+## Setup
 
 ### System Dependencies
 
@@ -245,34 +296,3 @@ bin/rails tailwindcss:watch
 - **Solid Queue:** Database-backed job processor
 - **Solid Cable:** Database-backed Action Cable adapter  
 - **Solid Cache:** Database-backed Rails cache
-
----
-
-## Getting Help
-
-- Check the [Rails Guides](https://guides.rubyonrails.org/) for Rails-specific questions
-- Review the [Tailwind CSS documentation](https://tailwindcss.com/docs) for styling
-
-## 💡 For Take-Home Test Candidates
-
-**Want to stand out?** These are our company values. If you can weave them into your implementation, you'll make a great impression:
-
-**🔍 Seek Context**  
-To understand before acting, building strong connections and doing thorough upfront research to speed up progress.
-
-**🚀 Act Boldly**  
-To drive innovation, solve problems, and create new opportunities for its members and customers.
-
-**🎯 Deliver Results**  
-To focus on impact and outcomes, setting a high standard and taking pride in work without fear of failure.
-
-**🤝 Succeed Together**  
-To prioritize the company's progress, fostering collaboration and celebrating shared achievements.
-
-**❤️ Remember Why We're Here**  
-To remain focused on the mission of inspiring lifelong health, pushing through challenges to achieve a worthwhile outcome.
-
-**🤲 Cultivate Trust**  
-To build relationships through attentive listening, mutual support, and open, honest communication.
-
-Happy coding! 🚀

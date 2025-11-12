@@ -44,11 +44,11 @@ Happy coding! 🚀
 You'll be working with a Rails 8 application that includes basic Account and Plan management with a signup flow. Your task is to build out the billing and subscription functionality to handle recurring revenue with usage-based overages.
 
 ## Requirements
-You should have received a document detailing the specific requirements of your take-home test.  If you are unclear on any part of these requirements, please reach out to your Omada recruiter, and we'll get your questions answered as quickly as possible!
+You should have received a document detailing the specific requirements of your take-home test.  If you are unclear on any part of these requirements, please email interview-submissions@omadahealth.com, and we'll get your questions answered as quickly as possible!
 
 ## What We Are Looking For
 Here’s what we value in this assignment:
-- Functionality as outlined above.
+- Functionality as outlined in the requirements doc.
 - Best practices and clean, maintainable code.
 - If you make any assumptions, please document them in your README.
 - Highlight any improvements you’d make with more time in your README. You’ll have the chance to discuss these during the live interview.

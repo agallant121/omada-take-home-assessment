@@ -15,12 +15,8 @@ class CheckoutsController < ApplicationController
     # Use flexible pricing calculation to handle edge cases
     amount = determine_final_amount(@subscription)
 
-    @invoice = @subscription.invoices.create(
-      amount: amount,
-      status: "paid",
-      due_date: Date.today,
-      paid_date: Date.today
-    )
+    invoice = Billing::CreateRecurringInvoice.call(@subscription, amount: amount)
+    invoice.mark_as_paid!
 
     # Update subscription status to active
     @subscription.update(status: "active")

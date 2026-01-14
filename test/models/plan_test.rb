@@ -14,6 +14,13 @@ class PlanTest < ActiveSupport::TestCase
     assert_includes plan.errors[:name], "can't be blank"
   end
 
+  test "should require widget_limit" do
+    plan = plans(:starter)
+    plan.widget_limit = nil
+    assert_not plan.valid?
+    assert_includes plan.errors[:widget_limit], "can't be blank"
+  end
+
   test "should require unique name" do
     existing_plan = plans(:starter)
     plan = Plan.new(name: existing_plan.name, description: "Test", base_price: 50)

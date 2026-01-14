@@ -1,4 +1,5 @@
 require "test_helper"
+require "minitest/mock"
 
 class SubscriptionTest < ActiveSupport::TestCase
   def setup
@@ -7,7 +8,7 @@ class SubscriptionTest < ActiveSupport::TestCase
       plan: plans(:starter),
       billing_frequency: billing_frequencies(:monthly),
       status: "active",
-      start_date: Date.today
+      start_date: Date.today,
     )
   end
 
@@ -99,7 +100,7 @@ class SubscriptionTest < ActiveSupport::TestCase
       plan: plans(:starter),
       billing_frequency: billing_frequencies(:monthly),
       status: "active",
-      start_date: Date.today
+      start_date: Date.today,
     )
 
     # Create an invoice specifically for this subscription
@@ -107,7 +108,10 @@ class SubscriptionTest < ActiveSupport::TestCase
       amount: 29.00,
       status: "paid",
       due_date: Date.today,
-      paid_date: Date.today
+      paid_date: Date.today,
+      billing_start_date: Date.today,
+      billing_end_date: Date.today + 1.month,
+      description: "Monthly subscription invoice"
     )
 
     total_invoices_before = Invoice.count
@@ -118,5 +122,83 @@ class SubscriptionTest < ActiveSupport::TestCase
     # Should have deleted only this subscription's invoice(s)
     assert_equal total_invoices_before - subscription_invoices_before, Invoice.count
     assert_not Invoice.exists?(invoice.id)
+  end
+
+  test "billing_window returns correct billing window" do
+    assert_equal 1.month - 1.day, @subscription.billing_window
+
+    subscription_annual = subscriptions(:tech_solutions_subscription)
+    assert_equal 1.year - 1.day, subscription_annual.billing_window
+  end
+
+  test "billing_start_date returns correct date" do
+    subscription = subscriptions(:acme_subscription)
+    last_invoice = subscription.invoices.order(billing_end_date: :desc).first
+    expected_date = last_invoice.billing_end_date + 1.day
+    
+    assert_equal expected_date, subscription.billing_start_date
+
+    new_subscription = Subscription.create!(
+      account: accounts(:acme_corp),
+      plan: plans(:starter),
+      billing_frequency: billing_frequencies(:monthly),
+      status: "active",
+      start_date: Date.today,
+    )
+
+    assert_equal new_subscription.start_date, new_subscription.billing_start_date
+  end
+
+  test "any_purchased_widgets_remaining? returns correct boolean" do
+    subscription = subscriptions(:acme_subscription)
+    plan_widget_limit = subscription.plan.widget_limit
+
+    # Simulate usage less than limit
+    Usage::WidgetUsage.stub :call, ->(**) { plan_widget_limit - 1 } do
+      assert subscription.any_purchased_widgets_remaining?
+    end
+
+    # Simulate usage equal to limit
+    Usage::WidgetUsage.stub :call, ->(**) { plan_widget_limit } do
+      assert_not subscription.any_purchased_widgets_remaining?
+    end
+
+    # Simulate usage greater than limit and that overage is present
+    Usage::WidgetUsage.stub :call, ->(**) { plan_widget_limit + 5 } do
+      assert_not subscription.any_purchased_widgets_remaining?
+      assert subscription.widget_usage_overage_in_current_window?
+    end
+  end
+
+  test " update_last_invoice_to_paid marks last invoice as paid" do
+    subscription = subscriptions(:acme_subscription)
+    last_invoice = subscription.invoices.order(billing_end_date: :desc).first
+
+    # Ensure last invoice is pending with no paid date
+    last_invoice.update!(status: "pending", paid_date: nil)
+
+    subscription.update_last_invoice_to_paid
+
+    last_invoice.reload
+
+    assert last_invoice.status_paid?
+    assert_not_nil last_invoice.paid_date
+  end
+
+  test "consume_widget calls Usage::ConsumeWidget service" do
+    subscription = subscriptions(:acme_subscription)
+    subscription.plan.update!(widget_limit: 0)
+
+    Usage::WidgetUsage.stub :call, 0 do
+      assert_raises(Usage::ConsumeWidget::LimitExceeded) do
+        subscription.consume_widget
+      end
+    end
+
+    subscription.plan.update!(widget_limit: 10)
+
+    Usage::WidgetUsage.stub :call, 1 do
+      assert_equal true, subscription.consume_widget
+    end
   end
 end

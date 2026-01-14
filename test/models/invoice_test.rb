@@ -6,7 +6,10 @@ class InvoiceTest < ActiveSupport::TestCase
       subscription: subscriptions(:acme_subscription),
       amount: 29.00,
       status: "pending",
-      due_date: Date.today + 30.days
+      due_date: Date.today + 1.month,
+      billing_start_date: Date.today,
+      billing_end_date: Date.today + 1.month,
+      description: "Monthly subscription invoice"
     )
   end
 
@@ -24,6 +27,24 @@ class InvoiceTest < ActiveSupport::TestCase
     @invoice.amount = nil
     assert_not @invoice.valid?
     assert_includes @invoice.errors[:amount], "can't be blank"
+  end
+
+  test "should require billing_start_date" do
+    @invoice.billing_start_date = nil
+    assert_not @invoice.valid?
+    assert_includes @invoice.errors[:billing_start_date], "can't be blank"
+  end
+
+  test "should require billing_end_date" do
+    @invoice.billing_end_date = nil
+    assert_not @invoice.valid?
+    assert_includes @invoice.errors[:billing_end_date], "can't be blank"
+  end
+
+  test "should require description" do
+    @invoice.description = nil
+    assert_not @invoice.valid?
+    assert_includes @invoice.errors[:description], "can't be blank"
   end
 
   test "should require positive amount" do

@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_04_02_184735) do
+ActiveRecord::Schema[8.0].define(version: 2026_01_14_143855) do
   create_table "accounts", force: :cascade do |t|
     t.string "business_name", null: false
     t.text "business_address"
@@ -34,6 +34,9 @@ ActiveRecord::Schema[8.0].define(version: 2025_04_02_184735) do
     t.date "paid_date"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.date "billing_start_date"
+    t.date "billing_end_date"
+    t.string "description"
     t.index ["status"], name: "index_invoices_on_status"
     t.index ["subscription_id"], name: "index_invoices_on_subscription_id"
   end
@@ -45,6 +48,7 @@ ActiveRecord::Schema[8.0].define(version: 2025_04_02_184735) do
     t.decimal "base_price", precision: 10, scale: 2, null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.integer "widget_limit", default: 0, null: false
     t.index ["name"], name: "index_plans_on_name", unique: true
   end
 

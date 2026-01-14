@@ -5,15 +5,18 @@ starter:
   description: Perfect for small teams getting started (includes 1,000 widgets/month)
   features: '["Up to 3 users", "Basic reporting", "5GB storage"]'
   base_price: 29.00
+  widget_limit: 1000
 
 professional:
   name: Professional Plan  
   description: For growing teams that need more features (includes 5,000 widgets/month)
   features: '["Up to 10 users", "Advanced reporting", "25GB storage"]'
   base_price: 99.00
+  widget_limit: 5000
 
 enterprise:
   name: Enterprise Plan
   description: For large organizations with high-volume needs (includes 25,000 widgets/month)
   features: '["Unlimited users", "Custom reporting", "100GB storage"]'
   base_price: 299.00
+  widget_limit: 25000
